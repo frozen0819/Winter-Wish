@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#03060c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>A Winter Wish · A Christmas Card</title>
+<meta name="description" content="Send a Christmas wish with a tree of lights, a snowy cabin or a reindeer sleigh.">
+<link rel="icon" href="snow.svg">
+<link rel="preload" href="serif.woff2" as="font" type="font/woff2" crossorigin>
+<link href="winter.css?v=8" rel="stylesheet">
+<script defer src="three.js"></script>
+<script defer src="forest.js?v=8"></script>
+<script defer src="constellations.js?v=8"></script>
+<script defer src="night.js?v=8"></script>
+<script defer src="lettering.js?v=3"></script>
+<script defer src="card.js?v=8"></script>
+</head>
+<body class="cover">
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+ <defs>
+ <symbol id="note" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 9l12-2"/><ellipse cx="6" cy="18.5" rx="3" ry="2.5"/><ellipse cx="18" cy="16.5" rx="3" ry="2.5"/></symbol>
+ <symbol id="mute" viewBox="0 0 24 24"><path d="M9 18v-5m0-4V5l12-2v13M9 9l12-2M3 3l18 18"/><ellipse cx="6" cy="18.5" rx="3" ry="2.5"/><path d="M15.7 15a2.5 2.5 0 0 0 3.2 3.9"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/></symbol>
+ <symbol id="shrink" viewBox="0 0 24 24"><path d="M8 3v5H3m18 0h-5V3M3 16h5v5m8 0v-5h5"/></symbol>
+ <symbol id="letter" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="m3 6.5 8 6a1.7 1.7 0 0 0 2 0l8-6"/></symbol>
+ <symbol id="replay" viewBox="0 0 24 24"><path d="M4 9a8.5 8.5 0 1 1 .6 8M3 4v6h6"/></symbol>
+ <symbol id="adjust" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9m-18 10h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+ <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></symbol>
+ <symbol id="share" viewBox="0 0 24 24"><path d="M12 14V2m-4 4 4-4 4 4M6 9H4a1 1 0 0 0-1 1v10c0 .6.5 1 1 1h16c.6 0 1-.4 1-1V10a1 1 0 0 0-1-1h-2"/></symbol>
+ <symbol id="playIcon" viewBox="0 0 24 24"><path d="m8.5 4 11.3 7.1c.7.45.7 1.35 0 1.8L8.5 20A1.5 1.5 0 0 1 6 18.8V5.2A1.5 1.5 0 0 1 8.5 4Z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="star" viewBox="0 0 24 24"><path d="m12 1.8 3.2 6.4 7.1 1-5.2 5.1 1.25 7.1L12 18l-6.35 3.4 1.25-7.1-5.2-5.1 7.1-1Z"/></symbol>
+ <symbol id="eye" viewBox="0 0 24 24"><path d="M1.5 12c5.8-10 15.2-10 21 0-5.8 10-15.2 10-21 0Z"/><circle cx="12" cy="12" r="3.3"/></symbol>
+ </defs>
+</svg>
+<main id="scene" aria-label="Christmas tree in falling snow">
+ <canvas id="sky" aria-hidden="true"></canvas>
+ <canvas id="particles" aria-hidden="true"></canvas>
+ <canvas id="air" aria-hidden="true"></canvas>
+ <button id="treeStar" class="starhit" aria-label="Light up the star"></button>
+</main>
+<header id="head">
+ <div class="brand"><img src="snow.svg" alt=""><span>A Winter Wish</span></div>
+ <nav aria-label="Card controls">
+ <button id="again" title="Replay" aria-label="Replay"><svg><use href="#replay"/></svg></button>
+ <button id="sound" title="Play music" aria-label="Play music" aria-pressed="false"><svg><use href="#mute"/></svg></button>
+ <button id="settings" title="Scene settings" aria-label="Scene settings"><svg><use href="#adjust"/></svg></button>
+ <button id="full" title="Full screen" aria-label="Full screen"><svg><use href="#expand"/></svg></button>
+ <button id="make" class="outline"><svg><use href="#letter"/></svg><span>Write a card</span></button>
+ </nav>
+</header>
+<div id="titleGroup">
+ <div id="to" class="signature" dir="auto"></div>
+ <h1 aria-label="Merry Christmas">
+  <svg id="merry" aria-hidden="true" viewBox="65 0 2600 1200"></svg><svg id="christmas" aria-hidden="true" viewBox="105 0 3240 990"></svg>
+ </h1>
+ <div id="words"><p id="wish" dir="auto"></p><p id="from" class="signature" dir="auto"></p></div>
+ <button id="play" class="cream"><svg><use href="#playIcon"/></svg><span>Light the tree</span></button>
+</div>
+<button id="cycle" type="button" aria-label="Next scene">
+ <span class="marks" aria-hidden="true"><i></i><i></i><i></i></span>
+ <span>Tap to change scene</span>
+</button>
+<div id="bar">
+ <button id="skip" class="outline">Skip intro</button>
+ <button id="edit" class="outline">Edit card</button>
+ <button id="finish" class="cream"><svg><use href="#copy"/></svg>Copy link</button>
+</div>
+<div id="pop" role="status" aria-live="polite"></div>
+<dialog id="editor" aria-labelledby="edlabel">
+ <form id="write">
+ <div class="row"><h2 id="edlabel">A Christmas wish</h2><button class="close" type="button" aria-label="Close"><svg><use href="#close"/></svg></button></div>
+ <fieldset id="selection"><legend>Opening scene</legend>
+ <div class="options">
+ <label><input type="radio" name="theme" aria-label="Tree" value="tree" checked><span><canvas id="mini0" width="260" height="162"></canvas>Tree</span></label>
+ <label><input type="radio" name="theme" aria-label="Cabin" value="cabin"><span><canvas id="mini1" width="260" height="162"></canvas>Cabin</span></label>
+ <label><input type="radio" name="theme" aria-label="Reindeer" value="sleigh"><span><canvas id="mini2" width="260" height="162"></canvas>Reindeer</span></label>
+ </div></fieldset>
+ <label>To<input id="recipient" placeholder="Their name" maxlength="28" dir="auto" autocomplete="off"></label>
+ <label>Your message<textarea id="message" rows="3" maxlength="90" dir="auto"></textarea></label>
+ <label>From<input id="sender" placeholder="Your name (optional)" maxlength="28" dir="auto" autocomplete="off"></label>
+ <div class="info">Your friend can tap to change scenes. Anyone with the link can read your message.</div>
+ <div class="actions">
+ <button class="outline" id="show" type="button"><svg><use href="#eye"/></svg>Preview</button>
+ <button class="cream" type="submit"><svg><use href="#copy"/></svg>Copy link</button>
+ <button class="outline share" id="send" type="button" aria-label="Share card" title="Share card" hidden><svg><use href="#share"/></svg></button>
+ </div>
+ <div id="manual" hidden><label>Select and copy the link<input readonly id="address"></label></div>
+ <div id="result" role="status"></div></form>
+</dialog>
+<dialog id="panel" aria-labelledby="panlabel">
+ <div class="row"><h2 id="panlabel">Scene settings</h2><button class="close" aria-label="Close"><svg><use href="#close"/></svg></button></div>
+ <div id="palette" role="group" aria-label="Scene colors">
+ <button data-color="0" aria-pressed="true">Pine</button><button data-color="1">Gold</button><button data-color="2">Silver</button><button data-color="3">Rose</button></div>
+ <fieldset id="sliders"></fieldset>
+ <div class="info">Tap the scene to change it after the intro. Drag left or right to turn any scene. Press and hold for photo mode.</div>
+ <div class="actions"><button id="reset" class="outline">Reset</button><button id="shoot" class="cream"><svg><use href="#expand"/></svg>Photo mode</button></div>
+</dialog>
+<audio id="music" src="snowlight.mp3?v=3" loop playsinline preload="auto"></audio>
+<noscript>Please enable JavaScript to open this Christmas card.</noscript>
+</body></html>
